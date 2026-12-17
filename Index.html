@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyama - Web Developer & Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Fonts: Inter for main text, Caveat for handwritten notes & signature -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            background-image: url('Background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #e5e5e5;
+        }
+
+        .font-handwriting,
+        .font-script {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Section Backgrounds (exact originals with safe fallback to Background.png) */
+        .bg-fabric-home {
+            background-color: #0c0c0c;
+            background-image:
+                linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 100%),
+                url('Background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .bg-fabric-about {
+            background-color: #0c0c0c;
+            background-image:
+                linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 100%),
+                url('Copy of Web developer Designer Creative.jpg'),
+                url('Background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .bg-fabric-skills {
+            background-image:
+                url('Background.jpg'),
+                url('Background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #0a0a0a;
+        }
+
+        /* Accent Colors (exact originals preserved per section) */
+        .text-accent { color: #f2ebd9; }
+        .bg-accent { background-color: #f2ebd9; }
+        .border-accent { border-color: #f2ebd9; }
+
+        #about .text-accent { color: #e6ddc5; }
+        #about .bg-accent { background-color: #e6ddc5; }
+
+        /* Sticky Header Backdrop on Scroll */
+        .site-header {
+            transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+        }
+        .site-header.scrolled {
+            background-color: rgba(10, 10, 10, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Header & Micro Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes starPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.38); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.65; }
+            70% { transform: scale(1.42); opacity: 0; }
+            100% { transform: scale(1.42); opacity: 0; }
+        }
+
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        .load-fade-down {
+            opacity: 0;
+            animation: fadeInDown 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Bi-Directional Fade-In & Fade-Out Animations (Replays Every Time You Leave & Return) */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: 0ms;
+            will-change: opacity, transform;
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92) translateY(14px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: 0ms;
+            will-change: opacity, transform;
+        }
+        .reveal-scale.is-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .reveal-line {
+            transform-origin: left center;
+            transform: scaleX(0);
+            opacity: 0;
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: 0ms;
+            will-change: opacity, transform;
+        }
+        .reveal-line.is-visible {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+
+        /* Stagger delays apply on fade-in; fade-out starts immediately when leaving */
+        .is-visible.delay-100 { transition-delay: 100ms; }
+        .is-visible.delay-200 { transition-delay: 200ms; }
+        .is-visible.delay-300 { transition-delay: 300ms; }
+        .is-visible.delay-400 { transition-delay: 400ms; }
+        .is-visible.delay-500 { transition-delay: 500ms; }
+        .is-visible.delay-600 { transition-delay: 600ms; }
+        .is-visible.delay-700 { transition-delay: 700ms; }
+        .is-visible.delay-800 { transition-delay: 800ms; }
+
+        /* Review Star Picker */
+        .star-btn {
+            color: #374151;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+        .star-btn.is-active { color: #f2ebd9; }
+        .star-btn:hover { transform: scale(1.2); }
+        .star-btn.star-pop { animation: starPop 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Contact Cards & Buttons */
+        .contact-card {
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+        .contact-card.is-visible:hover {
+            transform: translateY(-4px);
+            transition-delay: 0ms;
+            border-color: rgba(242, 235, 217, 0.45);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.85);
+        }
+        .btn-lift {
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .btn-lift:hover { transform: translateY(-2px); }
+        .btn-lift:active { transform: translateY(0); }
+
+        /* Floating WhatsApp Pulse & End-of-Page Visibility */
+        .floating-wa {
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease;
+        }
+        .floating-wa.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .floating-wa.is-visible:hover {
+            transform: scale(1.05);
+        }
+
+        .wa-pulse::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: #25D366;
+            z-index: -1;
+            animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        .scroll-cue {
+            animation: bounceGentle 2s ease-in-out infinite;
+        }
+
+        /* Section anchor offset so fixed navbar never hides headings */
+        section[id], div[id] {
+            scroll-margin-top: 84px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .load-fade-down, .reveal-up, .reveal-scale, .reveal-line,
+            .star-btn.star-pop, .wa-pulse::before, .scroll-cue {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .floating-wa {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white overflow-x-hidden selection:bg-[#e6ddc5] selection:text-black">
+
+    <!-- ============================================================ -->
+    <!-- FIXED TOP NAVIGATION BAR (WORKS ON DESKTOP & MOBILE)          -->
+    <!-- ============================================================ -->
+    <header id="siteHeader" class="site-header fixed top-0 left-0 right-0 w-full z-50 load-fade-down">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 md:py-7 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="text-2xl font-black tracking-[0.15em] uppercase text-white hover:opacity-80 transition-opacity">
+                Oyama
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 text-xs font-bold tracking-[0.12em] uppercase items-center">
+                <a href="#home" data-nav="home" class="nav-link pb-1 border-b-2 border-white text-white transition-colors">Home</a>
+                <a href="#about" data-nav="about" class="nav-link pb-1 border-b-2 border-transparent text-gray-400 hover:text-white transition-colors">About</a>
+                <a href="#projects" data-nav="projects" class="nav-link pb-1 border-b-2 border-transparent text-gray-400 hover:text-white transition-colors">Projects</a>
+                <a href="#skills" data-nav="skills" class="nav-link pb-1 border-b-2 border-transparent text-gray-400 hover:text-white transition-colors">Skills</a>
+                <a href="#reviews" data-nav="reviews" class="nav-link pb-1 border-b-2 border-transparent text-gray-400 hover:text-white transition-colors">Reviews</a>
+                <a href="#contact" data-nav="contact" class="nav-link pb-1 border-b-2 border-transparent text-gray-400 hover:text-white transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden text-white focus:outline-none p-1">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <nav id="mobileMenu" class="hidden md:hidden px-6 pb-6 pt-2 bg-black/95 backdrop-blur-md border-b border-gray-800 text-xs font-bold tracking-[0.15em] uppercase flex flex-col gap-4">
+            <a href="#home" data-nav="home" class="mobile-nav-link text-white py-1">Home</a>
+            <a href="#about" data-nav="about" class="mobile-nav-link text-gray-400 hover:text-white py-1 transition">About</a>
+            <a href="#projects" data-nav="projects" class="mobile-nav-link text-gray-400 hover:text-white py-1 transition">Projects</a>
+            <a href="#skills" data-nav="skills" class="mobile-nav-link text-gray-400 hover:text-white py-1 transition">Skills</a>
+            <a href="#reviews" data-nav="reviews" class="mobile-nav-link text-gray-400 hover:text-white py-1 transition">Reviews</a>
+            <a href="#contact" data-nav="contact" class="mobile-nav-link text-gray-400 hover:text-white py-1 transition">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: HOME (HERO)                                        -->
+    <!-- ============================================================ -->
+    <section id="home" class="bg-fabric-home relative min-h-screen flex items-center pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 relative items-center">
+
+                <!-- Left Column: Content -->
+                <div class="flex flex-col justify-center z-20">
+                    <!-- Subtitle -->
+                    <div class="flex items-center space-x-4 mb-4 reveal-up">
+                        <span class="text-[0.65rem] md:text-xs font-bold tracking-[0.25em] text-gray-300 uppercase">Web Developer / Designer / Creative</span>
+                    </div>
+
+                    <!-- Main Title -->
+                    <h1 class="text-6xl md:text-8xl lg:text-[7.5rem] font-black leading-[0.95] tracking-tight mb-8 reveal-up delay-100">
+                        <span class="block">HI, I'M</span>
+                        <span class="block">OYAMA</span>
+                    </h1>
+
+                    <!-- Body Text -->
+                    <p class="text-gray-300 max-w-md text-sm md:text-base font-light leading-relaxed mb-10 reveal-up delay-200">
+                        I build modern websites, create digital solutions and turn ideas into reality. Welcome to my portfolio.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 reveal-up delay-300">
+                        <a href="#projects" class="inline-flex justify-center items-center bg-[#e6ddc5] text-black px-8 py-3.5 text-xs font-bold tracking-[0.1em] uppercase hover:bg-white transition-colors">
+                            View My Work
+                            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="inline-flex justify-center items-center border border-gray-500 text-white px-8 py-3.5 text-xs font-bold tracking-[0.1em] uppercase hover:border-white hover:bg-white/5 transition-all">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Portrait & Floating Text -->
+                <div class="hidden lg:flex relative items-end justify-center z-10 h-[80vh]">
+                    <img
+                        src="Oyama.png"
+                        alt="Oyama - Portrait"
+                        class="h-full object-contain object-bottom drop-shadow-2xl reveal-up delay-200"
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x800/1a1a1a/ffffff?text=Place+Portrait+Here';"
+                    >
+                    <!-- Floating Handwritten Text -->
+                    <div class="absolute right-[-2rem] top-[40%] transform -translate-y-1/2 -rotate-6">
+                        <p class="font-handwriting text-4xl md:text-5xl text-[#e6ddc5] opacity-90 drop-shadow-md reveal-up delay-300">
+                            Big Plans<br>Ahead.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Option -->
+        <a href="#about" aria-label="Scroll down to explore" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-[10px] font-bold tracking-[0.25em] uppercase text-gray-400 hover:text-[#e6ddc5] transition-colors z-20 reveal-up delay-400">
+            <span>Scroll</span>
+            <svg class="w-4 h-4 scroll-cue" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+        </a>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: ABOUT ME                                           -->
+    <!-- ============================================================ -->
+    <section id="about" class="bg-fabric-about min-h-screen py-20 border-t border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+
+                <!-- LEFT COLUMN (Image & Values) -->
+                <div class="lg:col-span-4 flex flex-col relative border-l border-gray-700/50 pl-6 lg:pl-0 lg:border-none">
+
+                    <!-- Floating Handwritten Text -->
+                    <div class="absolute -left-4 top-10 transform -rotate-12 z-20 hidden md:block">
+                        <p class="font-handwriting text-3xl md:text-4xl text-white opacity-90 leading-tight drop-shadow-md reveal-up delay-500">
+                            Build<br>Create<br>Improve
+                        </p>
+                    </div>
+
+                    <!-- Portrait Image -->
+                    <div class="relative z-10 mb-8 mx-auto lg:mx-0 w-3/4 sm:w-1/2 lg:w-full">
+                        <img
+                            src="Oyama.png"
+                            alt="Oyama - Portrait"
+                            class="w-full h-auto object-contain object-bottom drop-shadow-2xl reveal-up delay-200"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x800/1a1a1a/ffffff?text=Place+Portrait+Here';"
+                        >
+                    </div>
+
+                    <!-- My Values Section -->
+                    <div class="mt-4 reveal-up delay-400">
+                        <p class="text-[0.65rem] font-bold tracking-[0.2em] text-gray-400 uppercase mb-2">My Values</p>
+                        <h3 class="text-2xl font-black tracking-tight text-accent mb-3">What Drives Me</h3>
+                        <p class="text-xs md:text-sm text-gray-300 leading-relaxed font-light">
+                            <span class="font-bold text-white">FAMILY & LEGACY</span> Building a strong foundation through relentless work ethic and delivering high-ROI digital assets.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN (About Text, Info, Stats) -->
+                <div class="lg:col-span-8 flex flex-col justify-start lg:pl-10 border-l border-gray-700/50 pl-6">
+
+                    <!-- Header Section -->
+                    <div class="mb-10">
+                        <p class="text-[0.65rem] font-bold tracking-[0.2em] text-gray-400 uppercase mb-3 reveal-up delay-100">About Me</p>
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-6 text-white reveal-up delay-200">
+                            Turning Ideas<br>
+                            <span class="text-accent">Into Digital Reality.</span>
+                        </h2>
+                        <p class="text-sm md:text-base text-gray-300 font-light leading-relaxed max-w-2xl mb-8 reveal-up delay-300">
+                            I'm a passionate web developer and digital creator with a focus on building clean, responsive websites and creating meaningful digital experiences. I enjoy solving problems, learning new technologies and bringing creative ideas to life through code and design.
+                        </p>
+
+                        <!-- Signature -->
+                        <div class="mb-10 transform -rotate-2">
+                            <span class="font-handwriting text-5xl text-accent inline-block reveal-up delay-400">Oyama</span>
+                            <div class="h-0.5 w-24 bg-accent mt-1 opacity-70 reveal-line delay-500"></div>
+                        </div>
+                    </div>
+
+                    <!-- Info Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 border-b border-gray-800 pb-12 reveal-up delay-500">
+                        <ul class="space-y-4 text-xs md:text-sm">
+                            <li class="grid grid-cols-3 gap-4">
+                                <span class="font-bold tracking-[0.1em] text-white uppercase text-[0.65rem] self-center">Name</span>
+                                <span class="col-span-2 text-gray-300">Oyama</span>
+                            </li>
+                            <li class="grid grid-cols-3 gap-4">
+                                <span class="font-bold tracking-[0.1em] text-white uppercase text-[0.65rem] self-center">Role</span>
+                                <span class="col-span-2 text-gray-300">Web Developer & Designer</span>
+                            </li>
+                            <li class="grid grid-cols-3 gap-4">
+                                <span class="font-bold tracking-[0.1em] text-white uppercase text-[0.65rem] self-center">Experience</span>
+                                <span class="col-span-2 text-gray-300">1+ Year (Personal Projects)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Bottom Section: Skills & Stats -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                        <!-- Core Skills (Icons + Text) -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="flex items-start gap-4 reveal-up delay-600">
+                                <div class="text-gray-400 mt-1">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-[0.7rem] font-bold tracking-[0.1em] text-white uppercase mb-1">Creativity</h4>
+                                    <p class="text-xs text-gray-400 leading-relaxed font-light">Turning ideas into usable solutions.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 reveal-up delay-700">
+                                <div class="text-gray-400 mt-1">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-[0.7rem] font-bold tracking-[0.1em] text-white uppercase mb-1">Problem Solving</h4>
+                                    <p class="text-xs text-gray-400 leading-relaxed font-light">Breaking down complex challenges.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 reveal-up delay-800">
+                                <div class="text-gray-400 mt-1">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-[0.7rem] font-bold tracking-[0.1em] text-white uppercase mb-1">Collaboration</h4>
+                                    <p class="text-xs text-gray-400 leading-relaxed font-light">Building great things together.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div id="aboutStats" class="lg:col-span-7 flex flex-wrap lg:flex-nowrap justify-between gap-6 pt-4 lg:pt-0 lg:border-l lg:border-gray-800 lg:pl-8 reveal-up delay-700">
+                            <div class="text-center w-[45%] lg:w-auto">
+                                <p class="text-3xl md:text-4xl font-black text-white mb-2 stat-count" data-target="5">5+</p>
+                                <p class="text-[0.6rem] font-bold tracking-[0.15em] text-gray-400 uppercase">Projects Completed</p>
+                            </div>
+
+                            <div class="text-center w-[45%] lg:w-auto border-l border-gray-800 pl-4 lg:pl-0 lg:border-none">
+                                <p class="text-3xl md:text-4xl font-black text-white mb-2 stat-count" data-target="3">3+</p>
+                                <p class="text-[0.6rem] font-bold tracking-[0.15em] text-gray-400 uppercase">Years Learning</p>
+                            </div>
+
+                            <div class="text-center w-[45%] lg:w-auto border-t lg:border-t-0 pt-4 lg:pt-0 border-gray-800 lg:border-l lg:pl-4 lg:border-none">
+                                <p class="text-3xl md:text-4xl font-black text-white mb-2 stat-count" data-target="3">3+</p>
+                                <p class="text-[0.6rem] font-bold tracking-[0.15em] text-gray-400 uppercase">Tech Skills</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: PROJECTS (01 GRAPHIC DESIGN, 02 HILTON'S, 03 CHANNELS) -->
+    <!-- ============================================================ -->
+    <section id="projects" class="py-20 border-t border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+            <!-- Projects Header -->
+            <div class="mb-12">
+                <p class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-300 reveal-up delay-100">Selected Work / 2024 &mdash; 2026</p>
+                <h2 class="text-5xl md:text-7xl font-black text-accent tracking-tighter mb-4 reveal-up delay-200">PROJECTS</h2>
+                <p class="text-lg text-gray-300 reveal-up delay-300">Designing ideas into visual experiences.</p>
+
+                <!-- Quick Jump Buttons Inside Projects -->
+                <div class="flex flex-wrap gap-3 mt-8 reveal-up delay-400">
+                    <a href="#project-graphic-design" class="px-5 py-2.5 bg-[#f2ebd9] text-black text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-white transition">01 &mdash; Graphic Design</a>
+                    <a href="#project-hilton" class="px-5 py-2.5 border border-gray-700 text-gray-300 hover:border-[#f2ebd9] hover:text-[#f2ebd9] transition text-xs font-bold uppercase tracking-widest rounded-sm">02 &mdash; Hilton's Plumbers</a>
+                    <a href="#project-channels" class="px-5 py-2.5 border border-gray-700 text-gray-300 hover:border-[#f2ebd9] hover:text-[#f2ebd9] transition text-xs font-bold uppercase tracking-widest rounded-sm">03 &mdash; 3 Channels</a>
+                </div>
+
+                <div class="border-b border-gray-600/50 mt-10 mb-10 reveal-line delay-500"></div>
+            </div>
+
+            <!-- PROJECT 01: Graphic Design / InDesign -->
+            <div id="project-graphic-design">
+                <h3 class="text-lg font-bold tracking-widest mb-10 text-accent uppercase reveal-up delay-200">01 &mdash; Graphic Design / InDesign</h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <!-- Left: Collage Grid -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex gap-4 items-start">
+                            <img src="NextechAudio.png" alt="Nextech Audio" class="w-32 sm:w-36 h-auto object-contain shadow-2xl reveal-scale delay-200">
+                            <img src="ChurchPoster.png" alt="Flavors of the World" class="w-1/3 max-w-full object-cover shadow-2xl reveal-scale delay-400">
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <img src="IndesignRecent.png" alt="InDesign Recent" class="w-full max-w-full object-cover shadow-2xl reveal-scale delay-500">
+                        </div>
+                    </div>
+
+                    <!-- Right: Text Content -->
+                    <div class="pl-0 lg:pl-10">
+                        <h4 class="text-4xl md:text-6xl font-black text-accent leading-none mb-8 tracking-tight reveal-up delay-300">The work is still<br>part of the story.</h4>
+                        <p class="text-base md:text-xl text-gray-300 mb-10 leading-relaxed font-light reveal-up delay-400">
+                            These posters and visual identities were created in Adobe InDesign for church events and other design projects. Unfortunately, the original files are currently inaccessible, even though the projects still appear in my InDesign recent files. I've included these screenshots to document the work, process and effort behind each design.
+                        </p>
+                        <p class="text-xs font-bold tracking-widest text-accent uppercase reveal-up delay-500">Archive / Original Files Unavailable</p>
+                    </div>
+                </div>
+
+                <!-- Bottom Tags -->
+                <div class="border-t border-gray-600/50 mt-16 pt-8 flex flex-wrap justify-between gap-6 text-xs font-bold tracking-widest uppercase text-accent reveal-up delay-600">
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                            <path d="M7 14h2v2H7zM11 14h2v2h-2zM15 14h2v2h-2z"></path>
+                        </svg>
+                        EVENT POSTERS
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transform -rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                        BRANDING
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        PROMOTIONAL DESIGN
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 02: Hilton's Plumbers (Directly Under Projects) -->
+            <div id="project-hilton" class="mt-24 pt-20 border-t border-gray-800/80">
+                <p class="text-lg font-bold tracking-widest mb-8 text-accent uppercase reveal-up delay-100">02 &mdash; Client Website</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    <!-- Full-Width Content, Features, Button & Specs -->
+                    <div class="lg:col-span-12 flex flex-col gap-8">
+                        <div class="max-w-4xl">
+                            <p class="text-xs font-bold tracking-widest uppercase mb-4 text-accent reveal-up delay-100">Web Development / Branding / Local Business</p>
+                            <h3 class="text-4xl sm:text-5xl lg:text-7xl font-black text-white tracking-tighter mb-4 leading-tight uppercase reveal-up delay-200">Hilton's Plumbers</h3>
+                            <p class="text-sm font-bold tracking-widest text-gray-300 mb-6 uppercase reveal-up delay-300">Professional Plumbing Services | Uitenhage & Surrounding Areas</p>
+                            <p class="text-base text-gray-300 leading-relaxed font-light mb-2 reveal-up delay-400">
+                                I designed and developed a clean, modern, and fully responsive website for Hilton's Plumbers. The site is fast, mobile-friendly, and focused on making it easy for customers to get in touch and request a plumbing service.
+                            </p>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="flex flex-wrap gap-4 mb-4 reveal-up delay-500">
+                            <a href="https://www.hiltonplumbing.co.za" target="_blank" rel="noopener noreferrer" class="px-6 py-4 bg-accent text-black rounded-sm font-bold uppercase tracking-widest text-xs hover:bg-white transition flex items-center gap-2 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                                View Webpage
+                            </a>
+                        </div>
+
+                        <!-- Key Features -->
+                        <div class="reveal-up delay-600">
+                            <h4 class="text-xs font-bold tracking-widest text-accent uppercase mb-4">Key Features</h4>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-300 font-light">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Custom website design (HTML5, CSS3, JS)
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Responsive layout for all devices
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Clear service layout & contact form
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Connected Google Business Profile integration
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Footer Tech Specs -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-gray-600/50 pt-8 mt-2 text-xs text-gray-400 reveal-up delay-700">
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                                    </svg>
+                                    <p class="font-bold text-accent uppercase tracking-wider">Domain & Hosting</p>
+                                </div>
+                                <ul class="text-[11px] space-y-1 font-light">
+                                    <li>www.hiltonplumbing.co.za</li>
+                                    <li>Registered with Afrihost</li>
+                                    <li>Hosted on GitHub Pages</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+                                    </svg>
+                                    <p class="font-bold text-accent uppercase tracking-wider">Visibility</p>
+                                </div>
+                                <ul class="text-[11px] space-y-1 font-light">
+                                    <li>Google Business Profile optimized</li>
+                                    <li class="text-accent tracking-widest text-sm mt-1">★★★★★</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 03: 3 Channels. One Vision. -->
+            <div id="project-channels" class="mt-24 pt-20 border-t border-gray-800/80">
+                <!-- Header Section -->
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10 mb-16 relative">
+                    <div class="lg:w-1/3 reveal-up delay-100">
+                        <p class="text-[10px] font-bold tracking-widest uppercase mb-3 text-accent">03 &mdash; Social Media Channels</p>
+                        <h3 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black text-accent tracking-tighter leading-none mb-3">
+                            3 CHANNELS.<br>ONE VISION.
+                        </h3>
+                        <p class="text-sm font-light text-gray-300">Entertainment. Relatability. Real Life.</p>
+                    </div>
+
+                    <div class="lg:w-1/3 lg:border-l lg:border-white/10 lg:pl-8 reveal-up delay-200">
+                        <p class="text-sm text-gray-300 leading-relaxed font-light mb-4">
+                            I run three dedicated social media channels, each with a different focus, but the same goal — to entertain, connect and bring real, relatable content to people.
+                        </p>
+                        <p class="text-sm text-gray-300 leading-relaxed font-light">
+                            Through creative editing, storytelling and a bit of humour, I turn everyday moments into content that makes people laugh, think and come back for more.
+                        </p>
+                    </div>
+
+                    <div class="lg:w-1/3 hidden lg:flex justify-end reveal-up delay-300">
+                        <p class="font-script text-5xl text-gray-400 opacity-80 transform -rotate-12 leading-tight text-right mr-10 mt-[-20px]">
+                            Content<br>Creates<br>Connection.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Three Columns Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 relative z-10">
+
+                    <!-- Column 1: Oyama Chronicles -->
+                    <div class="flex flex-col reveal-up delay-300">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="oyama-chronicles.png" alt="Oyama Chronicles" class="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-md bg-gray-800/50 reveal-scale delay-400">
+                            <div>
+                                <p class="text-[9px] font-bold tracking-widest uppercase mb-1 text-gray-400">Funny Stories + Relatable + Animated</p>
+                                <h4 class="text-2xl font-bold text-white mb-1">Oyama Chronicles</h4>
+                                <p class="text-xs text-gray-400">@oyamachronicles</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-300 font-light leading-relaxed mb-8 lg:h-16">
+                            Animated stories, relatable moments and funny skits. I tell everyday moments with a creative twist using line boiling, motion graphics and b-roll.
+                        </p>
+
+                        <h5 class="text-[10px] font-bold tracking-widest text-accent uppercase mb-4">Content Type</h5>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-0 sm:divide-x divide-gray-600/50 text-accent">
+                            <div class="flex flex-col items-start sm:px-3 sm:first:pl-0">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 9l5 3-5 3V9z"/></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Animation<br><span class="font-normal text-gray-300">(Line Boiling)</span></p>
+                            </div>
+                            <div class="flex flex-col items-start sm:px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2" stroke-width="1.5"/><circle cx="12" cy="13" r="3" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">B Roll<br><span class="font-normal text-gray-300">Footage</span></p>
+                            </div>
+                            <div class="flex flex-col items-start sm:px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Motion<br><span class="font-normal text-gray-300">Graphics</span></p>
+                            </div>
+                            <div class="flex flex-col items-start sm:px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 10h.01M15 10h.01M9 15c1 1 5 1 6 0"/></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Funny &<br><span class="font-normal text-gray-300">Relatable Stories</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Platform Links -->
+                        <div class="mt-auto pt-8">
+                            <h5 class="text-[10px] font-bold tracking-widest text-gray-500 uppercase mb-3">Watch & Follow</h5>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <a href="https://www.youtube.com/@OyamaChronicles" target="_blank" rel="noopener noreferrer" aria-label="Oyama Chronicles YouTube" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.582 6.186a2.646 2.646 0 00-1.865-1.876C17.95 3.863 12 3.863 12 3.863s-5.95 0-7.717.447A2.646 2.646 0 002.418 6.186C1.97 7.959 1.97 12 1.97 12s0 4.041.448 5.814a2.646 2.646 0 001.865 1.876c1.767.447 7.717.447 7.717.447s5.95 0 7.717-.447a2.646 2.646 0 001.865-1.876c.448-1.773.448-5.814.448-5.814s0-4.041-.448-5.814zM9.99 15.005V8.995L15.264 12l-5.273 3.005z"/></svg>
+                                    <span>YouTube</span>
+                                </a>
+                                <a href="https://www.instagram.com/oyamachronicles/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Oyama Chronicles Instagram" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                    <span>Instagram</span>
+                                </a>
+                                <a href="https://www.facebook.com/OyamaChronicles" target="_blank" rel="noopener noreferrer" aria-label="Oyama Chronicles Facebook" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+                                    <span>Facebook</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@oyamachronicles?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Oyama Chronicles TikTok" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 15.68l.05.21a6.3 6.3 0 006.55 5.56 6.3 6.3 0 006.19-5.91v-6.3a8.27 8.27 0 003.8 1.05V6.8a4.8 4.8 0 01-2-1.11z"/></svg>
+                                    <span>TikTok</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Ama2Kclips -->
+                    <div class="flex flex-col pt-10 lg:pt-0 border-t border-white/10 lg:border-t-0 lg:border-l lg:border-white/10 lg:pl-12 reveal-up delay-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="ama2k-logo.png" alt="Ama2Kclips" class="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-full bg-gray-800/50 reveal-scale delay-600">
+                            <div>
+                                <p class="text-[9px] font-bold tracking-widest uppercase mb-1 text-gray-400">Funny + Relatable + South Africa</p>
+                                <h4 class="text-2xl font-bold text-white mb-1">Ama2Kclips</h4>
+                                <p class="text-xs text-gray-400">@ama2kclips</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-300 font-light leading-relaxed mb-8 lg:h-16">
+                            Funny, relatable fails of South Africans. From everyday moments to unexpected situations — it's all about real people and real life.
+                        </p>
+
+                        <h5 class="text-[10px] font-bold tracking-widest text-accent uppercase mb-4">Content Type</h5>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-0 sm:divide-x divide-gray-600/50 text-accent">
+                            <div class="flex flex-col items-start sm:px-3 sm:first:pl-0">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l2 2 2-2m4 0l2 2 2-2M9 14h6a3 3 0 01-6 0z"/></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Funny Fails<br><span class="font-normal text-gray-300">& Reactions</span></p>
+                            </div>
+                            <div class="flex flex-col items-start sm:px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M11 19h2"/></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">South African<br><span class="font-normal text-gray-300">Content</span></p>
+                            </div>
+                            <div class="flex flex-col items-start sm:px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Trending<br><span class="font-normal text-gray-300">Clips</span></p>
+                            </div>
+                            <div class="flex flex-col items-start sm:px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11l-6-6m6 6l-6 6m6-6H9a6 6 0 00-6 6v2"/></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Reels, Shorts<br><span class="font-normal text-gray-300">& More</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Platform Links -->
+                        <div class="mt-auto pt-8">
+                            <h5 class="text-[10px] font-bold tracking-widest text-gray-500 uppercase mb-3">Watch & Follow</h5>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <a href="https://www.youtube.com/@ama2kclips" target="_blank" rel="noopener noreferrer" aria-label="Ama2Kclips YouTube" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.582 6.186a2.646 2.646 0 00-1.865-1.876C17.95 3.863 12 3.863 12 3.863s-5.95 0-7.717.447A2.646 2.646 0 002.418 6.186C1.97 7.959 1.97 12 1.97 12s0 4.041.448 5.814a2.646 2.646 0 001.865 1.876c1.767.447 7.717.447 7.717.447s5.95 0 7.717-.447a2.646 2.646 0 001.865-1.876c.448-1.773.448-5.814.448-5.814s0-4.041-.448-5.814zM9.99 15.005V8.995L15.264 12l-5.273 3.005z"/></svg>
+                                    <span>YouTube</span>
+                                </a>
+                                <a href="https://www.instagram.com/ama2k_za/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Ama2Kclips Instagram" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                    <span>Instagram</span>
+                                </a>
+                                <a href="https://www.facebook.com/profile.php?id=61587194370085&ref=PROFILE_EDIT_xav_ig_profile_page_web#" target="_blank" rel="noopener noreferrer" aria-label="Ama2Kclips Facebook" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+                                    <span>Facebook</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@ama2kclips?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Ama2Kclips TikTok" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 15.68l.05.21a6.3 6.3 0 006.55 5.56 6.3 6.3 0 006.19-5.91v-6.3a8.27 8.27 0 003.8 1.05V6.8a4.8 4.8 0 01-2-1.11z"/></svg>
+                                    <span>TikTok</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Oyama Mbengu -->
+                    <div class="flex flex-col pt-10 lg:pt-0 border-t border-white/10 lg:border-t-0 lg:border-l lg:border-white/10 lg:pl-12 relative reveal-up delay-700">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="oyama-mbengu.png" alt="Oyama Mbengu" class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-full bg-gray-800/50 reveal-scale delay-800">
+                            <div>
+                                <div class="flex gap-4 mb-1">
+                                    <h4 class="text-2xl font-bold text-white">Oyama Mbengu</h4>
+                                    <p class="text-[9px] font-bold tracking-widest uppercase text-gray-400 mt-2">Life<br>Growth</p>
+                                </div>
+                                <p class="text-xs text-gray-400 mb-2">@oyama_mbengz</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-300 font-light leading-relaxed mb-8 lg:h-16">
+                            My personal space. I share my life, thoughts, experiences, goals and the journey of becoming the best version of myself.
+                        </p>
+
+                        <h5 class="text-[10px] font-bold tracking-widest text-accent uppercase mb-4">Content Type</h5>
+                        <div class="grid grid-cols-3 divide-x divide-gray-600/50 text-accent">
+                            <div class="flex flex-col items-start px-3 first:pl-0">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.5A2.5 2.5 0 0 0 9.5 7a2.5 2.5 0 0 0-2.2 1.3 2.5 2.5 0 0 0-.8 4.7 2.5 2.5 0 0 0 1.2 4 2.5 2.5 0 0 0 4.3 1h.1a2.5 2.5 0 0 0 4.3-1 2.5 2.5 0 0 0 1.2-4 2.5 2.5 0 0 0-.8-4.7A2.5 2.5 0 0 0 14.5 7 2.5 2.5 0 0 0 12 4.5zm0 0v14" /></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Thoughts<br><span class="font-normal text-gray-300">& Motivation</span></p>
+                            </div>
+                            <div class="flex flex-col items-start px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 20l8-14 4 7m4 7l-6-10-2 3"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 20H4"></path></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Growth<br><span class="font-normal text-gray-300">& Goals</span></p>
+                            </div>
+                            <div class="flex flex-col items-start px-3">
+                                <svg class="w-6 h-6 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2" stroke-width="1.5"/><circle cx="12" cy="13" r="3" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                                <p class="text-[10px] leading-tight text-white font-medium">Day to Day<br><span class="font-normal text-gray-300">Moments</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Platform Links -->
+                        <div class="mt-auto pt-8">
+                            <h5 class="text-[10px] font-bold tracking-widest text-gray-500 uppercase mb-3">Watch & Follow</h5>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <a href="https://www.instagram.com/oyama_mbeng/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Oyama Mbengu Instagram" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                    <span>Instagram</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@oyama_mbengzz" target="_blank" rel="noopener noreferrer" aria-label="Oyama Mbengu TikTok" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 15.68l.05.21a6.3 6.3 0 006.55 5.56 6.3 6.3 0 006.19-5.91v-6.3a8.27 8.27 0 003.8 1.05V6.8a4.8 4.8 0 01-2-1.11z"/></svg>
+                                    <span>TikTok</span>
+                                </a>
+                                <a href="https://www.facebook.com/oyamambengz" target="_blank" rel="noopener noreferrer" aria-label="Oyama Mbengu Facebook" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-800 bg-black/40 text-gray-300 hover:border-[#f2ebd9] hover:text-accent transition text-[11px] font-semibold tracking-wide">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+                                    <span>Facebook</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: SKILLS                                             -->
+    <!-- ============================================================ -->
+    <section id="skills" class="bg-fabric-skills py-20 border-t border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full flex flex-col justify-center">
+
+            <!-- TOP SECTION: Intro & Soft Skills Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-20 border-b border-gray-800 pb-16">
+
+                <!-- Left: Title & Intro -->
+                <div class="lg:col-span-5">
+                    <p class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-400 reveal-up delay-100">My Skills</p>
+                    <h2 class="text-4xl md:text-6xl font-black text-white tracking-tighter leading-none mb-6 reveal-up delay-200">Tools I Use<br><span class="text-accent">& What I Bring</span></h2>
+                    <p class="text-sm text-gray-300 leading-relaxed font-light reveal-up delay-300">
+                        I combine creativity, technical skills and a problem-solving mindset to build clean, functional and visually appealing solutions. Here's a look at the tools and technologies I work with, and the skills I've developed along the way.
+                    </p>
+                </div>
+
+                <!-- Right: Soft Skills Grid -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10 pl-0 lg:pl-10 lg:border-l border-gray-800">
+                    <!-- Development -->
+                    <div class="reveal-up delay-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                            <h3 class="text-xs font-bold tracking-widest text-white uppercase">Development</h3>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed pl-9">I build responsive websites and work with modern technologies to bring ideas to life.</p>
+                    </div>
+                    <!-- Design -->
+                    <div class="reveal-up delay-300">
+                        <div class="flex items-center gap-3 mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                            </svg>
+                            <h3 class="text-xs font-bold tracking-widest text-white uppercase">Design</h3>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed pl-9">I create clean, modern designs focused on clarity, usability and visual impact.</p>
+                    </div>
+                    <!-- Problem Solving -->
+                    <div class="reveal-up delay-400">
+                        <div class="flex items-center gap-3 mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            <h3 class="text-xs font-bold tracking-widest text-white uppercase">Problem Solving</h3>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed pl-9">I analyse challenges and find practical, efficient solutions.</p>
+                    </div>
+                    <!-- Collaboration -->
+                    <div class="reveal-up delay-500">
+                        <div class="flex items-center gap-3 mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            <h3 class="text-xs font-bold tracking-widest text-white uppercase">Collaboration</h3>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed pl-9">I analyse challenges and communicate clearly to get projects done.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTTOM SECTION: Technical Skills & Creative Tools Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+
+                <!-- Left: Technical Skills -->
+                <div class="lg:col-span-8">
+                    <p class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-400 reveal-up delay-200">Technical Skills</p>
+                    <h3 class="text-4xl md:text-5xl font-black text-accent tracking-tighter mb-10 reveal-up delay-300">What I'm Good At</h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-gray-800 bg-black/40 rounded-lg p-6 reveal-up delay-300">
+                            <h4 class="text-xs font-bold tracking-widest text-white uppercase mb-2">Web Development</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Building fast, mobile-first business websites and interactive interfaces from scratch.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-gray-700 text-accent">HTML</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-gray-700 text-accent">CSS</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-gray-700 text-accent">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-800 bg-black/40 rounded-lg p-6 reveal-up delay-400">
+                            <h4 class="text-xs font-bold tracking-widest text-white uppercase mb-2">Deployment & Workflow</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Managing version control, clean repositories, and reliable live site hosting.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-gray-700 text-accent">GitHub</span>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-800 bg-black/40 rounded-lg p-6 reveal-up delay-500">
+                            <h4 class="text-xs font-bold tracking-widest text-white uppercase mb-2">Data & Queries</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Structuring relational databases, writing queries, and organising structured data.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-gray-700 text-accent">SQL</span>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-800 bg-black/40 rounded-lg p-6 reveal-up delay-600">
+                            <h4 class="text-xs font-bold tracking-widest text-white uppercase mb-2">Content & Media</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Cutting, pacing, and polishing short-form clips and promotional visuals.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-gray-700 text-accent">Video Editing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Creative Tools -->
+                <div class="lg:col-span-4 pl-0 lg:pl-10 lg:border-l border-gray-800">
+                    <p class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-400 reveal-up delay-300">Creative Tools</p>
+                    <h3 class="text-4xl md:text-5xl font-black text-accent tracking-tighter mb-10 reveal-up delay-400">Design & Create</h3>
+
+                    <div class="grid grid-cols-3 gap-y-10 gap-x-4">
+                        <div class="flex flex-col items-center justify-center reveal-scale delay-400">
+                            <img src="Indesign.png" alt="InDesign" class="w-12 h-12 mb-3 drop-shadow-md">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400 text-center">InDesign</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center reveal-scale delay-500">
+                            <img src="PacketTracer.png" alt="Packet Tracer" class="w-12 h-12 mb-3 drop-shadow-md">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400 text-center">Packet Tracer</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center reveal-scale delay-600">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/visualstudio/visualstudio-original.svg" alt="Visual Studio" class="w-12 h-12 mb-3 drop-shadow-md">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400 text-center leading-tight">Visual Studio</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center reveal-scale delay-600">
+                            <img src="Capcut.png" alt="CapCut" class="w-12 h-12 mb-3 drop-shadow-md">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400 text-center">CapCut</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center reveal-scale delay-700">
+                            <img src="Canva.png" alt="Canva" class="w-12 h-12 mb-3 drop-shadow-md">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400 text-center">Canva</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center reveal-scale delay-800">
+                            <img src="AdobeAnimate.png" alt="Adobe Animate" class="w-12 h-12 mb-3 drop-shadow-md">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400 text-center leading-tight">Adobe Animate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Tagline -->
+            <div class="mt-16 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] font-bold tracking-widest uppercase text-gray-500 pt-8 border-t border-gray-800/50 reveal-up delay-700">
+                <span>Always Learning</span>
+                <span class="italic font-serif lowercase text-sm text-gray-400 tracking-normal">Better skills. Bigger ideas. Greater impact.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: CLIENT REVIEWS                                     -->
+    <!-- ============================================================ -->
+    <section id="reviews" class="py-20 border-t border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+            <!-- Header -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 mb-14 border-b border-gray-800 pb-10">
+                <div>
+                    <p class="text-xs font-bold tracking-widest uppercase mb-3 text-gray-400 reveal-up delay-100">Client Feedback</p>
+                    <h2 class="text-5xl lg:text-7xl font-black text-white tracking-tighter leading-none reveal-up delay-200">
+                        CLIENT <span class="text-accent">REVIEWS</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-400 font-light max-w-md leading-relaxed reveal-up delay-300">
+                    Real words from people I've worked with. Worked with me recently? Leave a quick review below — takes 15 seconds.
+                </p>
+            </div>
+
+            <!-- Two-Column Layout: Approved Reviews (Left) + Quick Form (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+                <!-- Left: Approved Reviews Display -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center justify-between mb-6 reveal-up delay-300">
+                        <h3 class="text-xs font-bold tracking-widest uppercase text-accent">Verified Reviews</h3>
+                        <span id="reviewCount" class="text-[11px] font-bold tracking-widest uppercase text-gray-500"></span>
+                    </div>
+
+                    <div id="approvedReviewsContainer" class="grid grid-cols-1 gap-6 reveal-up delay-400"></div>
+                </div>
+
+                <!-- Right: Quick 3-Field Review Form -->
+                <div class="lg:col-span-5 lg:border-l border-gray-800 lg:pl-12">
+                    <div class="border border-gray-800 bg-black/50 rounded-lg p-7 sm:p-8 reveal-up delay-500">
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gray-400 mb-2">Quick Feedback</p>
+                        <h3 class="text-2xl font-black text-white tracking-tight mb-6">Leave a Review</h3>
+
+                        <form id="reviewForm" action="https://formspree.io/f/mqpqjyle" method="POST" class="space-y-5">
+                            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+                            <div>
+                                <label for="reviewerName" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Your Name / Business</label>
+                                <input
+                                    type="text"
+                                    id="reviewerName"
+                                    name="name"
+                                    placeholder="e.g. Hilton — Hilton's Plumbers"
+                                    required
+                                    class="w-full px-4 py-3 bg-[#0a0a0a] border border-gray-800 rounded-sm text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#f2ebd9] transition"
+                                />
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Rating</label>
+                                <div id="starPicker" class="flex items-center gap-2 text-2xl cursor-pointer select-none">
+                                    <button type="button" data-value="1" aria-label="1 star" class="star-btn is-active">★</button>
+                                    <button type="button" data-value="2" aria-label="2 stars" class="star-btn is-active">★</button>
+                                    <button type="button" data-value="3" aria-label="3 stars" class="star-btn is-active">★</button>
+                                    <button type="button" data-value="4" aria-label="4 stars" class="star-btn is-active">★</button>
+                                    <button type="button" data-value="5" aria-label="5 stars" class="star-btn is-active">★</button>
+                                    <span id="ratingLabel" class="ml-2 text-xs font-bold uppercase tracking-widest text-accent">5 / 5</span>
+                                </div>
+                                <input type="hidden" id="reviewerRating" name="rating" value="5" />
+                            </div>
+
+                            <div>
+                                <label for="reviewerMessage" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Your Review</label>
+                                <textarea
+                                    id="reviewerMessage"
+                                    name="message"
+                                    rows="3"
+                                    placeholder="Were you happy with the results?"
+                                    required
+                                    class="w-full px-4 py-3 bg-[#0a0a0a] border border-gray-800 rounded-sm text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#f2ebd9] transition resize-none"
+                                ></textarea>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="w-full py-3.5 bg-accent text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-white transition"
+                            >
+                                Submit Review
+                            </button>
+
+                            <p id="formFeedback" class="text-xs text-accent hidden pt-1"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Moderation Panel -->
+            <div id="adminPanel" class="hidden mt-14 border border-gray-700 bg-black/80 rounded-lg p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-5 mb-6">
+                    <div>
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-accent">Owner Controls (Live Firestore)</p>
+                        <h4 class="text-xl font-black text-white">Add, Approve, Disapprove or Remove Reviews</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button id="copyCodeBtn" type="button" class="px-4 py-2 bg-accent text-black text-[11px] font-bold uppercase tracking-widest rounded-sm hover:bg-white transition">
+                            Copy Approved Snapshot
+                        </button>
+                        <button id="closeAdminBtn" type="button" class="px-4 py-2 border border-gray-700 text-gray-300 text-[11px] font-bold uppercase tracking-widest rounded-sm hover:border-white hover:text-white transition">
+                            Lock
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual Review Adder for Owner -->
+                <form id="adminAddForm" class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-6 pb-6 border-b border-gray-800/80">
+                    <input
+                        type="text"
+                        id="adminReviewName"
+                        placeholder="Client / Business Name"
+                        required
+                        class="md:col-span-3 px-3.5 py-2.5 bg-[#0c0c0c] border border-gray-800 rounded-sm text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[#f2ebd9]"
+                    />
+                    <select
+                        id="adminReviewRating"
+                        aria-label="Admin review rating"
+                        class="md:col-span-2 px-3 py-2.5 bg-[#0c0c0c] border border-gray-800 rounded-sm text-xs text-white focus:outline-none focus:border-[#f2ebd9]"
+                    >
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                    <input
+                        type="text"
+                        id="adminReviewText"
+                        placeholder="Review text..."
+                        required
+                        class="md:col-span-5 px-3.5 py-2.5 bg-[#0c0c0c] border border-gray-800 rounded-sm text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[#f2ebd9]"
+                    />
+                    <button
+                        type="submit"
+                        class="md:col-span-2 px-4 py-2.5 bg-accent text-black text-[10px] font-bold uppercase tracking-widest rounded-sm hover:bg-white transition"
+                    >
+                        + Add Live
+                    </button>
+                </form>
+
+                <p id="copyStatus" class="text-xs text-accent mb-4 hidden"></p>
+                <div id="adminReviewsList" class="space-y-4"></div>
+            </div>
+
+            <!-- Reviews Bar -->
+            <div class="mt-14 flex justify-between items-center text-[10px] font-bold tracking-widest uppercase text-gray-500 pt-6 border-t border-gray-800/50 reveal-up delay-300">
+                <span>Quality Work Speaks</span>
+                <button id="openAdminBtn" type="button" class="hover:text-accent transition uppercase tracking-widest">
+                    Reviews
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: CONTACT                                            -->
+    <!-- ============================================================ -->
+    <section id="contact" class="py-20 pb-28 border-t border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+            <!-- Header -->
+            <div class="mb-14">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 pb-10">
+                    <div>
+                        <p class="text-xs font-bold tracking-widest uppercase mb-3 text-gray-400 reveal-up delay-100">Get In Touch</p>
+                        <h2 class="text-5xl lg:text-7xl font-black text-white tracking-tighter leading-none reveal-up delay-200">
+                            LET'S <span class="text-accent">BUILD.</span>
+                        </h2>
+                    </div>
+                    <p class="text-sm text-gray-400 font-light max-w-md leading-relaxed reveal-up delay-300">
+                        Need a clean, fast website for your business or a digital project brought to life? Tap WhatsApp for the fastest reply or open Gmail / your email app directly.
+                    </p>
+                </div>
+                <div class="border-b border-gray-800 reveal-line delay-400"></div>
+            </div>
+
+            <!-- Two-Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Left Column: Direct WhatsApp, Email & GitHub Cards -->
+                <div class="lg:col-span-6 space-y-6">
+
+                    <!-- WhatsApp Action Card -->
+                    <div class="contact-card border border-gray-800 bg-black/55 rounded-lg p-7 reveal-up delay-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-accent">Fastest Response</span>
+                            <span class="inline-flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-green-400">
+                                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                                Online for Messages
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-black text-white tracking-tight mb-1">WhatsApp</h3>
+                        <p class="text-sm text-gray-400 font-light mb-6"></p>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a
+                                href="https://wa.me/27818185280?text=Hi%20Oyama%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-lift flex-1 py-3.5 px-6 bg-[#25D366] text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-[#2ee573] inline-flex items-center justify-center gap-2.5 shadow-lg"
+                            >
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.49-8.41zm-8.45 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.88 9.88 0 01-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.45 9.88-9.91 9.88zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                                </svg>
+                                Chat on WhatsApp
+                            </a>
+                            <a
+                                href="tel:+27818185280"
+                                class="btn-lift py-3.5 px-5 border border-gray-700 text-gray-300 font-bold uppercase tracking-widest text-xs rounded-sm hover:border-[#f2ebd9] hover:text-accent inline-flex items-center justify-center gap-2"
+                            >
+                                Call
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Email Action Card -->
+                    <div class="contact-card border border-gray-800 bg-black/55 rounded-lg p-7 reveal-up delay-300">
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gray-400 mb-3">Direct Email</p>
+                        <h3 class="text-2xl font-black text-white tracking-tight mb-1">Email</h3>
+                        <p class="text-sm text-gray-400 font-light mb-6 break-all"></p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <a
+                                href="https://mail.google.com/mail/?view=cm&fs=1&to=mbenguoyama@gmail.com&su=Project%20Inquiry&body=Hi%20Oyama%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-lift py-3.5 px-5 bg-accent text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-white inline-flex items-center justify-center gap-2 shadow-lg"
+                            >
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                                Open in Gmail
+                            </a>
+
+                            <a
+                                href="mailto:mbenguoyama@gmail.com?subject=Project%20Inquiry&body=Hi%20Oyama%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+                                class="btn-lift py-3.5 px-5 border border-[#f2ebd9]/60 text-accent font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-accent hover:text-black inline-flex items-center justify-center gap-2"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                Email App
+                            </a>
+                        </div>
+
+                        <button
+                            id="copyEmailBtn"
+                            type="button"
+                            class="btn-lift w-full py-2.5 px-4 border border-gray-800 bg-[#0c0c0c] text-gray-400 font-bold uppercase tracking-widest text-[11px] rounded-sm hover:border-gray-600 hover:text-white inline-flex items-center justify-center gap-2"
+                        >
+                            Copy Email Address
+                        </button>
+                    </div>
+
+                    <!-- GitHub Action Card -->
+                    <div class="contact-card border border-gray-800 bg-black/55 rounded-lg p-7 reveal-up delay-400">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400">Code & Repositories</span>
+                            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-black text-white tracking-tight mb-1">GitHub</h3>
+                        <p class="text-sm text-gray-400 font-light mb-6">Click here to view my GitHub</p>
+
+                        <a
+                            href="https://github.com/OyamaMbengu"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-lift w-full py-3.5 px-6 border border-[#f2ebd9]/60 text-accent font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-accent hover:text-black inline-flex items-center justify-center gap-2.5"
+                        >
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                            </svg>
+                            Click Here to View My GitHub
+                        </a>
+                    </div>
+
+                    <!-- LinkedIn Action Card -->
+                    <div class="contact-card border border-gray-800 bg-black/55 rounded-lg p-7 reveal-up delay-400">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400">Professional Network</span>
+                            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.96 8 7.47 7.25 7.47C6.5 7.47 6 7.96 6 8.61C6 9.24 6.48 9.75 7.22 9.75H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.29C11.32 11.15 11.29 17.34 11.29 17.34H13.51V13.62C13.51 13.42 13.52 13.22 13.58 13.08C13.74 12.68 14.11 12.27 14.73 12.27C15.53 12.27 15.83 12.88 15.83 13.77V17.34H18Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-black text-white tracking-tight mb-1">LinkedIn</h3>
+                        <p class="text-sm text-gray-400 font-light mb-6">Connect with me on LinkedIn</p>
+
+                        <a
+                            href="https://www.linkedin.com/in/oyama-mbengu-8898a1406"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-lift w-full py-3.5 px-6 border border-[#f2ebd9]/60 text-accent font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-accent hover:text-black inline-flex items-center justify-center gap-2.5"
+                        >
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.96 8 7.47 7.25 7.47C6.5 7.47 6 7.96 6 8.61C6 9.24 6.48 9.75 7.22 9.75H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.29C11.32 11.15 11.29 17.34 11.29 17.34H13.51V13.62C13.51 13.42 13.52 13.22 13.58 13.08C13.74 12.68 14.11 12.27 14.73 12.27C15.53 12.27 15.83 12.88 15.83 13.77V17.34H18Z"/>
+                            </svg>
+                            Click Here to View My LinkedIn
+                        </a>
+                    </div>
+
+                    <!-- Location + Handwritten Accent -->
+                    <div class="flex items-center justify-between pt-2 px-1 reveal-up delay-500">
+                        <div>
+                            <p class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mb-1"></p>
+                            <p class="text-xs font-bold tracking-widest uppercase text-gray-300"></p>
+                        </div>
+                        <p class="font-script text-4xl text-accent opacity-85 transform -rotate-6 hidden sm:block">
+                            Let's Talk.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Quick Message Composer -->
+                <div class="lg:col-span-6 lg:border-l border-gray-800 lg:pl-12">
+                    <div class="contact-card border border-gray-800 bg-black/55 rounded-lg p-7 sm:p-8 reveal-up delay-400">
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gray-400 mb-2">Write Once, Send Anywhere</p>
+                        <h3 class="text-2xl font-black text-white tracking-tight mb-6">Send a Quick Message</h3>
+
+                        <form id="contactForm" class="space-y-5">
+                            <div>
+                                <label for="senderName" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Your Name</label>
+                                <input
+                                    type="text"
+                                    id="senderName"
+                                    name="name"
+                                    placeholder="e.g. John"
+                                    required
+                                    class="w-full px-4 py-3 bg-[#0a0a0a] border border-gray-800 rounded-sm text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#f2ebd9] transition"
+                                />
+                            </div>
+
+                            <div>
+                                <label for="senderTopic" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">What Do You Need?</label>
+                                <select
+                                    id="senderTopic"
+                                    name="topic"
+                                    class="w-full px-4 py-3 bg-[#0a0a0a] border border-gray-800 rounded-sm text-sm text-white focus:outline-none focus:border-[#f2ebd9] transition"
+                                >
+                                    <option value="Business Website">Business Website</option>
+                                    <option value="Website Redesign">Website Redesign</option>
+                                    <option value="Graphic Design / Content">Graphic Design / Content</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="senderMessage" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Message</label>
+                                <textarea
+                                    id="senderMessage"
+                                    name="message"
+                                    rows="4"
+                                    placeholder="Tell me briefly what you want built..."
+                                    required
+                                    class="w-full px-4 py-3 bg-[#0a0a0a] border border-gray-800 rounded-sm text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#f2ebd9] transition resize-none"
+                                ></textarea>
+                            </div>
+
+                            <div class="space-y-3 pt-1">
+                                <button
+                                    type="submit"
+                                    data-channel="whatsapp"
+                                    class="btn-lift w-full py-3.5 bg-accent text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-white inline-flex items-center justify-center gap-2"
+                                >
+                                    Send via WhatsApp
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                    </svg>
+                                </button>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <button
+                                        type="submit"
+                                        data-channel="gmail"
+                                        class="btn-lift w-full py-3 border border-gray-700 text-white font-bold uppercase tracking-widest text-[11px] rounded-sm hover:border-[#f2ebd9] hover:text-accent"
+                                    >
+                                        Send via Gmail
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        data-channel="mailto"
+                                        class="btn-lift w-full py-3 border border-gray-700 text-gray-300 font-bold uppercase tracking-widest text-[11px] rounded-sm hover:border-[#f2ebd9] hover:text-accent"
+                                    >
+                                        Send via Email App
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p id="contactFeedback" class="text-xs text-accent hidden pt-1"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Footer -->
+            <footer class="mt-16 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] font-bold tracking-widest uppercase text-gray-500 pt-8 border-t border-gray-800/50 reveal-up delay-300">
+            </footer>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FLOATING WHATSAPP ACTION BUTTON (END OF PAGE ONLY)            -->
+    <!-- ============================================================ -->
+    <a
+        id="floatingWhatsapp"
+        href="https://wa.me/27818185280?text=Hi%20Oyama%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20chat."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message Oyama on WhatsApp"
+        class="wa-pulse floating-wa fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#25D366] text-black px-4 sm:px-5 py-3.5 rounded-full shadow-2xl font-bold text-xs uppercase tracking-widest hover:bg-[#2ee573]"
+    >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.49-8.41zm-8.45 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.88 9.88 0 01-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.45 9.88-9.91 9.88zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        <span class="hidden sm:inline">WhatsApp Me</span>
+    </a>
+
+    <script>
+        // ============================================================
+        // 1. HEADER SCROLL EFFECT & MOBILE MENU
+        // ============================================================
+        const siteHeader = document.getElementById("siteHeader");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const menuIconOpen = document.getElementById("menuIconOpen");
+        const menuIconClose = document.getElementById("menuIconClose");
+
+        window.addEventListener("scroll", () => {
+            siteHeader.classList.toggle("scrolled", window.scrollY > 30);
+        }, { passive: true });
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.toggle("hidden");
+            menuIconOpen.classList.toggle("hidden", !isHidden);
+            menuIconClose.classList.toggle("hidden", isHidden);
+            mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                menuIconOpen.classList.remove("hidden");
+                menuIconClose.classList.add("hidden");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // ============================================================
+        // 2. ACTIVE NAV HIGHLIGHT ON SCROLL (SCROLLSPY)
+        // ============================================================
+        const sectionIds = ["home", "about", "projects", "skills", "reviews", "contact"];
+        const desktopNavLinks = document.querySelectorAll(".nav-link");
+        const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+        function setActiveNav(id) {
+            desktopNavLinks.forEach(link => {
+                const isActive = link.dataset.nav === id;
+                link.classList.toggle("border-white", isActive);
+                link.classList.toggle("text-white", isActive);
+                link.classList.toggle("border-transparent", !isActive);
+                link.classList.toggle("text-gray-400", !isActive);
+            });
+            mobileNavLinks.forEach(link => {
+                const isActive = link.dataset.nav === id;
+                link.classList.toggle("text-white", isActive);
+                link.classList.toggle("text-gray-400", !isActive);
+            });
+        }
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setActiveNav(entry.target.id);
+                }
+            });
+        }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+
+        sectionIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) sectionObserver.observe(el);
+        });
+
+        // ============================================================
+        // 3. REPEATING FADE-IN / FADE-OUT & TAB-RETURN ANIMATIONS
+        // ============================================================
+        const revealEls = document.querySelectorAll(".reveal-up, .reveal-scale, .reveal-line");
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let statIntervals = [];
+
+        function clearStatIntervals() {
+            statIntervals.forEach(id => clearInterval(id));
+            statIntervals = [];
+        }
+
+        function animateStatsUp() {
+            clearStatIntervals();
+            document.querySelectorAll(".stat-count").forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
+                let current = 0;
+                el.textContent = "0+";
+                const interval = setInterval(() => {
+                    current += 1;
+                    el.textContent = `${current}+`;
+                    if (current >= target) clearInterval(interval);
+                }, 120);
+                statIntervals.push(interval);
+            });
+        }
+
+        function resetStats() {
+            clearStatIntervals();
+            document.querySelectorAll(".stat-count").forEach(el => {
+                el.textContent = "0+";
+            });
+        }
+
+        function isInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            return rect.bottom > 40 && rect.top < vh - 40;
+        }
+
+        function replayVisibleElements() {
+            if (prefersReduced) return;
+            revealEls.forEach(el => el.classList.remove("is-visible"));
+            resetStats();
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    revealEls.forEach(el => {
+                        if (isInViewport(el)) {
+                            el.classList.add("is-visible");
+                        }
+                    });
+                    const aboutStats = document.getElementById("aboutStats");
+                    if (aboutStats && isInViewport(aboutStats)) {
+                        animateStatsUp();
+                    }
+                });
+            });
+        }
+
+        if (prefersReduced || !("IntersectionObserver" in window)) {
+            revealEls.forEach(el => el.classList.add("is-visible"));
+        } else {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                    } else {
+                        entry.target.classList.remove("is-visible");
+                    }
+                });
+            }, { threshold: 0.06, rootMargin: "-40px 0px -40px 0px" });
+
+            revealEls.forEach(el => revealObserver.observe(el));
+
+            const aboutStats = document.getElementById("aboutStats");
+            if (aboutStats) {
+                const statsObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateStatsUp();
+                        } else {
+                            resetStats();
+                        }
+                    });
+                }, { threshold: 0.2 });
+                statsObserver.observe(aboutStats);
+            }
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    revealEls.forEach(el => el.classList.remove("is-visible"));
+                    resetStats();
+                } else {
+                    replayVisibleElements();
+                }
+            });
+
+            window.addEventListener("pageshow", (event) => {
+                if (event.persisted) {
+                    replayVisibleElements();
+                }
+            });
+        }
+
+        // ============================================================
+        // 4. REVIEWS UI & MODERATION STATE (SYNCED WITH FIRESTORE)
+        // ============================================================
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqjyle";
+        const ADMIN_PASSCODE = "Oyama2026";
+
+        const INITIAL_HILTON_REVIEW = {
+            name: "Hilton Plumbing",
+            rating: 5,
+            text: "We loved the website thank you so much Oyama.",
+            status: "approved"
+        };
+
+        let allReviews = [{ id: "hilton-initial", ...INITIAL_HILTON_REVIEW }];
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function renderApprovedReviews() {
+            const container = document.getElementById("approvedReviewsContainer");
+            const countEl = document.getElementById("reviewCount");
+            const approved = allReviews.filter(r => r.status === "approved");
+
+            countEl.textContent = approved.length === 1 ? "1 Review" : `${approved.length} Reviews`;
+
+            if (approved.length === 0) {
+                container.classList.remove("md:grid-cols-2");
+                container.innerHTML = `
+                    <div class="border border-gray-800/80 bg-black/30 rounded-lg p-8 text-center">
+                        <p class="text-sm text-gray-400 font-light">No reviews published yet. Be the first to share your experience.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.classList.toggle("md:grid-cols-2", approved.length > 1);
+
+            container.innerHTML = approved.map(r => {
+                const safeRating = Math.min(5, Math.max(1, Number(r.rating) || 5));
+                const stars = "★".repeat(safeRating) + "☆".repeat(5 - safeRating);
+                return `
+                    <article class="border border-gray-800 bg-black/50 rounded-lg p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="text-accent tracking-widest text-sm mb-4">${stars}</div>
+                            <p class="text-sm text-gray-200 font-light leading-relaxed mb-6">"${escapeHtml(r.text)}"</p>
+                        </div>
+                        <div class="border-t border-gray-800/80 pt-4">
+                            <p class="text-xs font-bold uppercase tracking-widest text-white">${escapeHtml(r.name)}</p>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderAdminList() {
+            const listEl = document.getElementById("adminReviewsList");
+
+            if (allReviews.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-gray-400">No submitted reviews yet.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = allReviews.map(r => {
+                const safeRating = Math.min(5, Math.max(1, Number(r.rating) || 5));
+                const stars = "★".repeat(safeRating) + "☆".repeat(5 - safeRating);
+                const status = r.status || "pending";
+                const badgeClass = status === "approved"
+                    ? "text-green-400 border-green-400/40"
+                    : status === "disapproved"
+                    ? "text-red-400 border-red-400/40"
+                    : "text-yellow-300 border-yellow-300/40";
+                const safeId = escapeHtml(r.id);
+
+                return `
+                    <div class="border border-gray-800 bg-[#0c0c0c] rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-widest text-white">${escapeHtml(r.name)}</span>
+                                <span class="text-accent text-xs">${stars}</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 border rounded-full ${badgeClass}">${escapeHtml(status)}</span>
+                            </div>
+                            <p class="text-xs text-gray-300 font-light">"${escapeHtml(r.text)}"</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <button type="button" onclick="setReviewStatus('${safeId}', 'approved')" class="px-3.5 py-2 bg-[#f2ebd9] text-black text-[10px] font-bold uppercase tracking-widest rounded-sm hover:bg-white transition">
+                                Approve
+                            </button>
+                            <button type="button" onclick="setReviewStatus('${safeId}', 'disapproved')" class="px-3.5 py-2 border border-gray-700 text-gray-300 text-[10px] font-bold uppercase tracking-widest rounded-sm hover:border-red-400 hover:text-red-400 transition">
+                                Disapprove
+                            </button>
+                            <button type="button" onclick="deleteReview('${safeId}')" class="px-3.5 py-2 text-gray-500 hover:text-red-400 text-[10px] font-bold uppercase tracking-widest transition">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.syncReviewsFromFirestore = function(reviews) {
+            allReviews = Array.isArray(reviews) ? reviews : [];
+            renderApprovedReviews();
+            renderAdminList();
+        };
+
+        window.setReviewStatus = async function(id, status) {
+            if (window.firestoreReviews && typeof window.firestoreReviews.setStatus === "function") {
+                try {
+                    await window.firestoreReviews.setStatus(id, status);
+                    return;
+                } catch (err) {
+                    console.error("Firestore status update failed:", err);
+                }
+            }
+            allReviews = allReviews.map(r => String(r.id) === String(id) ? { ...r, status } : r);
+            renderApprovedReviews();
+            renderAdminList();
+        };
+
+        window.deleteReview = async function(id) {
+            if (window.firestoreReviews && typeof window.firestoreReviews.removeReview === "function") {
+                try {
+                    await window.firestoreReviews.removeReview(id);
+                    return;
+                } catch (err) {
+                    console.error("Firestore delete failed:", err);
+                }
+            }
+            allReviews = allReviews.filter(r => String(r.id) !== String(id));
+            renderApprovedReviews();
+            renderAdminList();
+        };
+
+        // Interactive Star Picker
+        const starPicker = document.getElementById("starPicker");
+        const starBtns = document.querySelectorAll(".star-btn");
+        const ratingInput = document.getElementById("reviewerRating");
+        const ratingLabel = document.getElementById("ratingLabel");
+        let selectedRating = 5;
+
+        function paintStars(val) {
+            starBtns.forEach(btn => {
+                const starVal = Number(btn.dataset.value);
+                btn.classList.toggle("is-active", starVal <= val);
+            });
+            ratingLabel.textContent = `${val} / 5`;
+        }
+
+        function selectStars(val, animate = false) {
+            selectedRating = val;
+            ratingInput.value = val;
+            paintStars(val);
+
+            if (animate) {
+                starBtns.forEach((btn, idx) => {
+                    btn.classList.remove("star-pop");
+                    if (idx < val) {
+                        void btn.offsetWidth;
+                        setTimeout(() => btn.classList.add("star-pop"), idx * 35);
+                    }
+                });
+            }
+        }
+
+        starBtns.forEach(btn => {
+            const val = Number(btn.dataset.value);
+            btn.addEventListener("mouseenter", () => paintStars(val));
+            btn.addEventListener("click", () => selectStars(val, true));
+        });
+        starPicker.addEventListener("mouseleave", () => paintStars(selectedRating));
+
+        // Visitor Review Submission
+        document.getElementById("reviewForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const name = document.getElementById("reviewerName").value.trim();
+            const rating = Number(ratingInput.value);
+            const text = document.getElementById("reviewerMessage").value.trim();
+            const feedback = document.getElementById("formFeedback");
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const honeypot = this.querySelector('input[name="_gotcha"]');
+
+            if (honeypot && honeypot.value) return;
+            if (!name || !text) return;
+
+            const originalBtnText = submitBtn ? submitBtn.textContent : "Submit Review";
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Submitting...";
+            }
+
+            let firestoreOk = false;
+            if (window.firestoreReviews && typeof window.firestoreReviews.submitReview === "function") {
+                try {
+                    await window.firestoreReviews.submitReview(name, text, rating);
+                    firestoreOk = true;
+                } catch (err) {
+                    console.error("Firestore submit failed:", err);
+                }
+            }
+
+            if (FORMSPREE_ENDPOINT) {
+                fetch(FORMSPREE_ENDPOINT, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        name,
+                        rating: `${rating}/5`,
+                        message: text,
+                        _subject: `New Portfolio Review (${rating}/5) — ${name}`
+                    })
+                }).catch(() => {});
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+
+            if (!firestoreOk) {
+                feedback.textContent = "Could not save review right now. Please check your connection and try again.";
+                feedback.classList.remove("hidden");
+                return;
+            }
+
+            this.reset();
+            selectStars(5, false);
+            feedback.textContent = "Thanks! Your review has been submitted and is awaiting approval.";
+            feedback.classList.remove("hidden");
+        });
+
+        // Owner Manual Add Review Form
+        document.getElementById("adminAddForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const name = document.getElementById("adminReviewName").value.trim();
+            const rating = Number(document.getElementById("adminReviewRating").value) || 5;
+            const text = document.getElementById("adminReviewText").value.trim();
+            if (!name || !text) return;
+
+            if (window.firestoreReviews && typeof window.firestoreReviews.addApprovedReview === "function") {
+                await window.firestoreReviews.addApprovedReview(name, text, rating);
+                this.reset();
+            }
+        });
+
+        // Admin Moderation Toggle
+        const adminPanel = document.getElementById("adminPanel");
+        document.getElementById("openAdminBtn").addEventListener("click", () => {
+            const code = prompt("Enter passcode to manage reviews:");
+            if (code === ADMIN_PASSCODE) {
+                adminPanel.classList.remove("hidden");
+                renderAdminList();
+                adminPanel.scrollIntoView({ behavior: "smooth" });
+            } else if (code !== null) {
+                alert("Incorrect passcode.");
+            }
+        });
+
+        document.getElementById("closeAdminBtn").addEventListener("click", () => {
+            adminPanel.classList.add("hidden");
+        });
+
+        document.getElementById("copyCodeBtn").addEventListener("click", () => {
+            const approvedOnly = allReviews
+                .filter(r => r.status === "approved")
+                .map(({ name, rating, text, status }) => ({ name, rating, text, status }));
+            const snippet = JSON.stringify(approvedOnly, null, 4);
+            navigator.clipboard.writeText(snippet).then(() => {
+                const statusEl = document.getElementById("copyStatus");
+                statusEl.textContent = "Copied approved reviews JSON to clipboard.";
+                statusEl.classList.remove("hidden");
+            });
+        });
+
+        renderApprovedReviews();
+
+        // ============================================================
+        // 5. CONTACT FORM & COPY EMAIL
+        // ============================================================
+        const WHATSAPP_NUMBER = "27818185280";
+        const EMAIL_ADDRESS = "mbenguoyama@gmail.com";
+
+        const copyEmailBtn = document.getElementById("copyEmailBtn");
+        copyEmailBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText(EMAIL_ADDRESS).then(() => {
+                copyEmailBtn.textContent = "Copied: mbenguoyama@gmail.com";
+                copyEmailBtn.classList.add("text-accent", "border-[#f2ebd9]");
+                setTimeout(() => {
+                    copyEmailBtn.textContent = "Copy Email Address";
+                    copyEmailBtn.classList.remove("text-accent", "border-[#f2ebd9]");
+                }, 2200);
+            });
+        });
+
+        const contactForm = document.getElementById("contactForm");
+        const contactFeedback = document.getElementById("contactFeedback");
+        let activeChannel = "whatsapp";
+
+        contactForm.querySelectorAll('button[type="submit"]').forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeChannel = btn.dataset.channel || "whatsapp";
+            });
+        });
+
+        contactForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("senderName").value.trim();
+            const topic = document.getElementById("senderTopic").value;
+            const message = document.getElementById("senderMessage").value.trim();
+            const channel = (e.submitter && e.submitter.dataset.channel) || activeChannel;
+
+            if (!name || !message) return;
+
+            if (channel === "whatsapp") {
+                const text = `Hi Oyama, my name is ${name}.\nTopic: ${topic}\n\n${message}`;
+                const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+                window.open(url, "_blank", "noopener,noreferrer");
+                contactFeedback.textContent = "Opening WhatsApp with your message ready to send.";
+                contactFeedback.classList.remove("hidden");
+                return;
+            }
+
+            const subject = `${topic} — from ${name}`;
+            const body = `Hi Oyama,\n\n${message}\n\n— ${name}`;
+
+            if (channel === "gmail") {
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL_ADDRESS)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                window.open(gmailUrl, "_blank", "noopener,noreferrer");
+                contactFeedback.textContent = "Opening Gmail compose with your message pre-filled.";
+                contactFeedback.classList.remove("hidden");
+                return;
+            }
+
+            window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            contactFeedback.textContent = "Opening your email app with your message ready to send.";
+            contactFeedback.classList.remove("hidden");
+        });
+
+        // ============================================================
+        // 6. FLOATING WHATSAPP BUTTON (ONLY APPEARS AT END OF PAGE)
+        // ============================================================
+        const floatingWhatsapp = document.getElementById("floatingWhatsapp");
+        const contactSection = document.getElementById("contact");
+
+        function updateFloatingWhatsapp() {
+            if (!floatingWhatsapp || !contactSection) return;
+            const rect = contactSection.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 120);
+            const contactVisible = rect.top <= vh * 0.75 && rect.bottom > 0;
+            floatingWhatsapp.classList.toggle("is-visible", contactVisible || atBottom);
+        }
+
+        window.addEventListener("scroll", updateFloatingWhatsapp, { passive: true });
+        window.addEventListener("resize", updateFloatingWhatsapp, { passive: true });
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && floatingWhatsapp) {
+                floatingWhatsapp.classList.remove("is-visible");
+            } else {
+                updateFloatingWhatsapp();
+            }
+        });
+        updateFloatingWhatsapp();
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 7. FIREBASE FIRESTORE LIVE SYNC (oyama-portfolio)            -->
+    <!-- ============================================================ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            getDocs,
+            onSnapshot,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDSrlaHBotwv0K3krmWBqy0V2fKhDYcpX4",
+            authDomain: "oyama-portfolio.firebaseapp.com",
+            projectId: "oyama-portfolio",
+            storageBucket: "oyama-portfolio.firebasestorage.app",
+            messagingSenderId: "544458119095",
+            appId: "1:544458119095:web:8dc861c5b3faad54a8ba32",
+            measurementId: "G-0YSJSPF0ML"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const reviewsCol = collection(db, "reviews");
+
+        let seedingInFlight = false;
+
+        async function ensureHiltonSeeded() {
+            if (seedingInFlight) return;
+            seedingInFlight = true;
+            try {
+                const snap = await getDocs(reviewsCol);
+                if (snap.empty) {
+                    await addDoc(reviewsCol, {
+                        name: "Hilton Plumbing",
+                        text: "We loved the website thank you so much Oyama.",
+                        rating: 5,
+                        status: "approved",
+                        createdAt: serverTimestamp()
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to seed initial Hilton Plumbing review:", err);
+            } finally {
+                seedingInFlight = false;
+            }
+        }
+
+        ensureHiltonSeeded();
+
+        onSnapshot(reviewsCol, (snapshot) => {
+            const reviews = snapshot.docs.map((d) => ({
+                id: d.id,
+                ...d.data()
+            }));
+
+            reviews.sort((a, b) => {
+                const aSec = a.createdAt && typeof a.createdAt.seconds === "number" ? a.createdAt.seconds : 0;
+                const bSec = b.createdAt && typeof b.createdAt.seconds === "number" ? b.createdAt.seconds : 0;
+                return bSec - aSec;
+            });
+
+            if (typeof window.syncReviewsFromFirestore === "function") {
+                window.syncReviewsFromFirestore(reviews);
+            }
+        }, (err) => {
+            console.error("Firestore live listener error:", err);
+        });
+
+        window.firestoreReviews = {
+            submitReview: (name, text, rating) =>
+                addDoc(reviewsCol, {
+                    name: String(name).trim(),
+                    text: String(text).trim(),
+                    rating: Number(rating),
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                }),
+            addApprovedReview: (name, text, rating) =>
+                addDoc(reviewsCol, {
+                    name: String(name).trim(),
+                    text: String(text).trim(),
+                    rating: Number(rating),
+                    status: "approved",
+                    createdAt: serverTimestamp()
+                }),
+            setStatus: (id, status) =>
+                updateDoc(doc(db, "reviews", id), { status }),
+            removeReview: (id) =>
+                deleteDoc(doc(db, "reviews", id))
+        };
+    </script>
+
+</body>
+</html>
