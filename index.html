@@ -1604,7 +1604,6 @@
         // 4. REVIEWS UI & MODERATION STATE (SYNCED WITH FIRESTORE)
         // ============================================================
         const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqjyle";
-        const ADMIN_PASSCODE = "Oyama2026";
 
         const INITIAL_HILTON_REVIEW = {
             name: "Hilton Plumbing",
@@ -1704,6 +1703,8 @@
                 `;
             }).join("");
         }
+
+        window.renderAdminList = renderAdminList;
 
         window.syncReviewsFromFirestore = function(reviews) {
             allReviews = Array.isArray(reviews) ? reviews : [];
@@ -1850,21 +1851,42 @@
             }
         });
 
-        // Admin Moderation Toggle
+        // Admin Moderation Toggle (Firebase Auth)
         const adminPanel = document.getElementById("adminPanel");
-        document.getElementById("openAdminBtn").addEventListener("click", () => {
-            const code = prompt("Enter passcode to manage reviews:");
-            if (code === ADMIN_PASSCODE) {
-                adminPanel.classList.remove("hidden");
+        const openAdminBtn = document.getElementById("openAdminBtn");
+
+        function setAdminUnlocked(unlocked) {
+            adminPanel.classList.toggle("hidden", !unlocked);
+            if (unlocked) {
                 renderAdminList();
                 adminPanel.scrollIntoView({ behavior: "smooth" });
-            } else if (code !== null) {
-                alert("Incorrect passcode.");
+            }
+        }
+
+        openAdminBtn.addEventListener("click", async () => {
+            if (window.ownerAuth && window.ownerAuth.isSignedIn()) {
+                setAdminUnlocked(true);
+                return;
+            }
+            const email = prompt("Owner email:");
+            if (!email) return;
+            const password = prompt("Owner password:");
+            if (!password) return;
+
+            try {
+                await window.ownerAuth.signIn(email.trim(), password);
+                setAdminUnlocked(true);
+            } catch (err) {
+                alert("Sign-in failed. Check your owner email/password.");
+                console.error(err);
             }
         });
 
-        document.getElementById("closeAdminBtn").addEventListener("click", () => {
-            adminPanel.classList.add("hidden");
+        document.getElementById("closeAdminBtn").addEventListener("click", async () => {
+            setAdminUnlocked(false);
+            if (window.ownerAuth && typeof window.ownerAuth.signOutOwner === "function") {
+                await window.ownerAuth.signOutOwner();
+            }
         });
 
         document.getElementById("copyCodeBtn").addEventListener("click", () => {
@@ -1977,6 +1999,12 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
         import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+        import {
             getFirestore,
             collection,
             doc,
@@ -1998,9 +2026,26 @@
             measurementId: "G-0YSJSPF0ML"
         };
 
+        const OWNER_UID = "lhxNluQwHbgbOKeSkMhGJQdCsJP2";
+
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
         const reviewsCol = collection(db, "reviews");
+
+        window.ownerAuth = {
+            isSignedIn: () => Boolean(auth.currentUser && auth.currentUser.uid === OWNER_UID),
+            signIn: (email, password) => signInWithEmailAndPassword(auth, email, password),
+            signOutOwner: () => signOut(auth)
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            const isOwner = Boolean(user && user.uid === OWNER_UID);
+            document.getElementById("adminPanel")?.classList.toggle("hidden", !isOwner);
+            if (isOwner && typeof window.renderAdminList === "function") {
+                window.renderAdminList();
+            }
+        });
 
         let seedingInFlight = false;
 
