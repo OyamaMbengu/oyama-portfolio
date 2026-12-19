@@ -1798,11 +1798,13 @@
             }
 
             let firestoreOk = false;
+            let submitError = null;
             if (window.firestoreReviews && typeof window.firestoreReviews.submitReview === "function") {
                 try {
                     await window.firestoreReviews.submitReview(name, text, rating);
                     firestoreOk = true;
                 } catch (err) {
+                    submitError = err;
                     console.error("Firestore submit failed:", err);
                 }
             }
@@ -1826,7 +1828,8 @@
             }
 
             if (!firestoreOk) {
-                feedback.textContent = "Could not save review right now. Please check your connection and try again.";
+                const code = submitError?.code || "connection";
+                feedback.textContent = `Could not save review (${code}). Please check your connection and try again.`;
                 feedback.classList.remove("hidden");
                 return;
             }
@@ -2011,7 +2014,8 @@
             addDoc,
             updateDoc,
             deleteDoc,
-            getDocs,
+            query,
+            where,
             onSnapshot,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
@@ -2033,6 +2037,32 @@
         const db = getFirestore(app);
         const reviewsCol = collection(db, "reviews");
 
+        let approvedReviews = [];
+        let adminReviews = [];
+        let unsubAdmin = null;
+
+        function mergeAndSync() {
+            const byId = new Map();
+            [...approvedReviews, ...adminReviews].forEach((r) => byId.set(r.id, r));
+            const merged = Array.from(byId.values()).sort((a, b) => {
+                const aSec = a.createdAt && typeof a.createdAt.seconds === "number" ? a.createdAt.seconds : 0;
+                const bSec = b.createdAt && typeof b.createdAt.seconds === "number" ? b.createdAt.seconds : 0;
+                return bSec - aSec;
+            });
+            if (typeof window.syncReviewsFromFirestore === "function") {
+                window.syncReviewsFromFirestore(merged);
+            }
+        }
+
+        // Public listener: only approved reviews (matches least-privilege rules)
+        const approvedQuery = query(reviewsCol, where("status", "==", "approved"));
+        onSnapshot(approvedQuery, (snapshot) => {
+            approvedReviews = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            mergeAndSync();
+        }, (err) => {
+            console.error("Approved reviews listener error:", err);
+        });
+
         window.ownerAuth = {
             isSignedIn: () => Boolean(auth.currentUser && auth.currentUser.uid === OWNER_UID),
             signIn: (email, password) => signInWithEmailAndPassword(auth, email, password),
@@ -2042,53 +2072,23 @@
         onAuthStateChanged(auth, (user) => {
             const isOwner = Boolean(user && user.uid === OWNER_UID);
             document.getElementById("adminPanel")?.classList.toggle("hidden", !isOwner);
-            if (isOwner && typeof window.renderAdminList === "function") {
-                window.renderAdminList();
+
+            if (unsubAdmin) {
+                unsubAdmin();
+                unsubAdmin = null;
             }
-        });
 
-        let seedingInFlight = false;
-
-        async function ensureHiltonSeeded() {
-            if (seedingInFlight) return;
-            seedingInFlight = true;
-            try {
-                const snap = await getDocs(reviewsCol);
-                if (snap.empty) {
-                    await addDoc(reviewsCol, {
-                        name: "Hilton Plumbing",
-                        text: "We loved the website thank you so much Oyama.",
-                        rating: 5,
-                        status: "approved",
-                        createdAt: serverTimestamp()
-                    });
-                }
-            } catch (err) {
-                console.error("Failed to seed initial Hilton Plumbing review:", err);
-            } finally {
-                seedingInFlight = false;
+            if (isOwner) {
+                unsubAdmin = onSnapshot(reviewsCol, (snapshot) => {
+                    adminReviews = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+                    mergeAndSync();
+                }, (err) => {
+                    console.error("Admin reviews listener error:", err);
+                });
+            } else {
+                adminReviews = [];
+                mergeAndSync();
             }
-        }
-
-        ensureHiltonSeeded();
-
-        onSnapshot(reviewsCol, (snapshot) => {
-            const reviews = snapshot.docs.map((d) => ({
-                id: d.id,
-                ...d.data()
-            }));
-
-            reviews.sort((a, b) => {
-                const aSec = a.createdAt && typeof a.createdAt.seconds === "number" ? a.createdAt.seconds : 0;
-                const bSec = b.createdAt && typeof b.createdAt.seconds === "number" ? b.createdAt.seconds : 0;
-                return bSec - aSec;
-            });
-
-            if (typeof window.syncReviewsFromFirestore === "function") {
-                window.syncReviewsFromFirestore(reviews);
-            }
-        }, (err) => {
-            console.error("Firestore live listener error:", err);
         });
 
         window.firestoreReviews = {
@@ -2117,4 +2117,3 @@
 
 </body>
 </html>
-
